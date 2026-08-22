@@ -116,7 +116,7 @@ node scripts/openrouter-to-dsh.mjs <query> [--all]
   `0.82.1`) on macOS. Newer releases may bundle a fresher catalog — but the
   snapshot approach guarantees this problem recurs.
 
-## Related upstream issues
+## Filed upstream
 
-- [`upstream-issues/deepseek-harness-issue.md`](upstream-issues/deepseek-harness-issue.md) — feature request: expose `reasoningEfforts` per model in Settings → Models; let discovery fall back to the live listing.
-- [`upstream-issues/earendil-pi-catalog-issue.md`](upstream-issues/earendil-pi-catalog-issue.md) — question for `@earendil-works/pi`: catalog drift and the `stealth/*` exclusion.
+- [deepseek-harness discussion #4071](https://github.com/deepseek-ai/deepseek-harness/discussions/4071) — feature request: expose `reasoningEfforts` per model in Settings → Models; let discovery fall back to the live listing. (Draft: [`upstream-issues/deepseek-harness-issue.md`](upstream-issues/deepseek-harness-issue.md))
+- [earendil-works/pi issue #8497](https://github.com/earendil-works/pi/issues/8497) — catalog drift and the `stealth/*` exclusion. (Draft: [`upstream-issues/earendil-pi-catalog-issue.md`](upstream-issues/earendil-pi-catalog-issue.md))
