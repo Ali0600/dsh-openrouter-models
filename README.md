@@ -120,3 +120,17 @@ node scripts/openrouter-to-dsh.mjs <query> [--all]
 
 - [deepseek-harness discussion #4071](https://github.com/deepseek-ai/deepseek-harness/discussions/4071) — feature request: expose `reasoningEfforts` per model in Settings → Models; let discovery fall back to the live listing. (Draft: [`upstream-issues/deepseek-harness-issue.md`](upstream-issues/deepseek-harness-issue.md))
 - [earendil-works/pi issue #8497](https://github.com/earendil-works/pi/issues/8497) — catalog drift and the `stealth/*` exclusion. (Draft: [`upstream-issues/earendil-pi-catalog-issue.md`](upstream-issues/earendil-pi-catalog-issue.md))
+
+## Experience Gained
+
+- Diagnosed why a desktop AI harness could not see 145+ live OpenRouter
+  models: its provider discovery short-circuits to a static catalog snapshot
+  baked into an installed library (276 bundled vs 421+ live), measured on
+  exact package versions rather than assumed.
+- Reverse-engineered the `reasoningEfforts` schema from the harness's own
+  profile-resolution code and documented the silent failure it causes - a
+  hand-added model gets no Effort picker and is treated as non-reasoning -
+  with the exact rule for every level.
+- Shipped a zero-dependency Node script that queries OpenRouter's live
+  directory and emits schema-valid YAML for any model, and filed both findings
+  upstream with reproducible drafts.
